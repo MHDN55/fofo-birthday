@@ -18,6 +18,7 @@ const CONFIG = {
   name: "FoFo",               // her name (shown big on the main screen)
   nickname: "FoFo",              // what you call her (used in the letter & ending)
   from: "Giga Chad",             // your name
+  fromPhoto: "assets/gigachad.jpg", // little photo next to your signature in the letter
   age: 18,                      // used for "Episode 20" (set null to hide)
   candles: 5,                    // how many candles on the cake
 
@@ -30,13 +31,19 @@ const CONFIG = {
 
   tagline: "celebrating another beautiful year of joy & dreams",
 
+  // the letter: each "line" is a paragraph. { img, caption } = a taped photo inside the letter
   letter: [
     "Dear {nickname},",
-    "Today the whole world got a little brighter, because it's the day you were born.",
-    "If life were an anime, you'd be the main character everyone roots for — kind, strong, and impossible not to like.",
-    "I hope this new year brings you adventures, laughter, and every dream you've been wishing for.",
-    "Happy birthday. Never stop being you. 🌸",
+    "HAPPY 18TH BIRTHDAY!! 🎉 You are now officially an adult. That means taxes, answering phone calls, and pretending you know what a mortgage is. Good luck soldier 🫡",
+    "Fun fact: you've been alive for 6,575 days and you've eaten… maybe 12 real meals. Scientists still don't know what powers you. Sunlight? Vibes? Bubble tea? 🧋",
+    "So today's mission is simple: EAT. Eat cake. Eat pizza. Eat the cake again. By the end of today, I expect this:",
+    { img: "assets/mooscles.png", caption: "You after ONE (1) full meal 💪" },
+    "If life were an anime, you'd be the main character who forgets to eat during the whole tournament arc… and still wins because of plot armor. 🗡️✨",
+    "Official rules for your 18th year: ① Snacks are NOT a meal. ② Water is a drink, not dinner. ③ You must laugh at all my jokes. Especially the bad ones. Non-negotiable.",
+    "Okay, being serious for 3 seconds 😤: thank you for being you. Life is way more fun with you in it. I hope this year brings you adventures, good food, and every dream you've been wishing for. 🌸",
+    "Okay, 3 seconds are over. Happy birthday {nickname}. Now go eat. I'm serious. Mochi is watching. 🐱👀",
     "P.S. This website took me more effort than all my homework combined. Be impressed. 😤",
+    "P.P.S. There's a bonus round after this. Don't try to skip it. (You can't. I made sure.) 😏",
   ],
 
   // reasons cards (tap to flip)
@@ -235,6 +242,14 @@ p.sub{color:var(--muted);max-width:520px;line-height:1.6}
 }
 .letter p{margin-bottom:10px;min-height:1em}
 .letter .sign{text-align:right;color:var(--pink-deep);font-weight:700}
+.letter-photo{position:relative;margin:18px auto 22px;width:min(230px,78%);background:#fff;padding:10px 10px 8px;box-shadow:0 10px 24px rgba(0,0,0,.28);
+  transform:rotate(-3deg);text-align:center;animation:photoIn .7s cubic-bezier(.2,1.5,.4,1)}
+.letter-photo::before{content:"";position:absolute;top:-11px;left:50%;width:76px;height:22px;margin-left:-38px;background:rgba(255,214,110,.8);transform:rotate(3deg)}
+.letter-photo img{width:100%;display:block}
+.letter-photo span{display:block;font-size:21px;line-height:1.15;margin-top:6px;color:#4a2b3d}
+@keyframes photoIn{from{transform:rotate(-20deg) scale(.2);opacity:0}}
+.letter .sign img{width:56px;height:56px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-left:10px;border:3px solid var(--pink-deep);animation:photoIn .6s cubic-bezier(.2,1.5,.4,1)}
+.letter .sign small{display:block;font-size:17px;color:#8a6b7d;font-weight:500}
 .caret{display:inline-block;width:2px;height:1em;background:#4a2b3d;vertical-align:-3px;animation:blink .7s infinite}
 @keyframes blink{50%{opacity:0}}
 
@@ -880,6 +895,8 @@ $("#micBtn").onclick = async () => {
 function stopMic() { cancelAnimationFrame(micRaf); micStream && micStream.getTracks().forEach(t => t.stop()); audioCtx && audioCtx.close(); micStream = audioCtx = null; }
 
 /* ---------- letter ---------- */
+// preload letter photos so they pop in instantly
+C.letter.forEach(l => { if (l && l.img) new Image().src = l.img; }); if (C.fromPhoto) new Image().src = C.fromPhoto;
 let letterOpened = false;
 $("#envelope").onclick = async () => {
   if (letterOpened) return; letterOpened = true;
@@ -887,12 +904,28 @@ $("#envelope").onclick = async () => {
   await new Promise(r => setTimeout(r, 1500));
   $("#envelope").style.display = "none";
   const box = $("#letterBox"); box.style.display = "block";
+  // keep the line being typed on screen (phones)
+  const follow = setInterval(() => { const last = box.lastElementChild; last && last.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 450);
   for (const line of C.letter) {
+    if (typeof line === "object" && line.img) {            // taped photo inside the letter
+      const ph = document.createElement("div"); ph.className = "letter-photo";
+      ph.innerHTML = `<img alt=""><span></span>`;
+      ph.querySelector("img").src = line.img; ph.querySelector("span").textContent = fill(line.caption || "");
+      box.appendChild(ph); snd("pop"); setTimeout(() => snd("boing"), 150); buzz(40);
+      const r = ph.getBoundingClientRect(); setTimeout(() => burst(40, r.left + r.width / 2, r.top + r.height / 2), 300);
+      await new Promise(r => setTimeout(r, 1600));
+      continue;
+    }
     const p = document.createElement("p"); box.appendChild(p);
-    p.scrollIntoView({ block: "nearest", behavior: "smooth" });          // keep the typing line on screen (phones)
-    await typeInto(p, fill(line), 32); await new Promise(r => setTimeout(r, 250));
+    await typeInto(p, fill(line), 20); await new Promise(r => setTimeout(r, 300));
   }
   const s = document.createElement("p"); s.className = "sign"; box.appendChild(s); await typeInto(s, `— ${C.from} 💗`, 50);
+  if (C.fromPhoto) {
+    const img = new Image(); img.src = C.fromPhoto; img.alt = ""; s.appendChild(img);
+    const sm = document.createElement("small"); sm.textContent = "(yes, that's me. obviously.)"; s.appendChild(sm);
+    snd("pop");
+  }
+  clearInterval(follow);
   $("#letterNext").style.display = "inline-flex";
   $("#letterNext").scrollIntoView({ block: "center", behavior: "smooth" });
   achieve("📜", "Read the whole letter", "Didn't skip a single word. Respect.");
@@ -947,6 +980,7 @@ function startEnding() {
     <h3>AS</h3><p>The Main Character</p>
     <h3>WRITTEN &amp; DIRECTED BY</h3><p>${C.from}</p><p style="font-size:15px;opacity:.7">(yes, that's his real name)</p>
     <h3>CO-STARRING</h3><p>Mochi the cat 🐱</p>
+    <h3>SPECIAL GUEST</h3><p>The Mooscles Guy 💪</p><p style="font-size:15px;opacity:.7">(his mooscles are still getting bigger)</p>
     <h3>STUNTS</h3><p>The "No" button</p>
     <h3>CATERING</h3><p>One CSS cake</p><p style="font-size:15px;opacity:.7">(sorry, not edible)</p>
     <h3>SOUNDTRACK</h3><p>Your laugh 🎵</p>
@@ -1206,7 +1240,7 @@ const mochiLines = {
   hero: ["Nya~ happy birthday " + C.name + "! 🎉", "I'm Mochi. I'll be your guide today 🐱", "18?! You were literally a baby yesterday nya"],
   cake: ["Blow hard! I want cake 🍰", "Don't worry, I didn't lick the cake. Much. 👅", "Make a wish first! Rules are rules nya"],
   feed: ["FEED HER! FEED HER! 🍕", "I'd share my fish but… no. 🐟", "Eat like nobody's watching. I'm watching. Eat anyway 👀", "Skip the salad. Trust me nya 🥗❌"],
-  letter: ["Ooh a letter… I already read it. It's cute 🙈", "Get your tissues ready 🥹"],
+  letter: ["I already read it. It's 70% jokes and 30% telling you to eat 🙈", "Get your tissues ready… for laughing 😹"],
   reasons: ["Tap ALL the cards. I'm watching 👀", "He wrote these himself. I helped nya"],
   gacha: ["Gacha time!! Pray to RNG 🙏", "I hope you get the snacks coupon. Share with me?"],
   wish: ["Wish for more cat treats. For me. Please.", "Shhh, the stars are listening ✨"],
