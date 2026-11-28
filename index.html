@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>Happy Birthday ✨</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+<meta name="theme-color" content="#0b0a24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=M+PLUS+Rounded+1c:wght@400;700;800&family=Zen+Maru+Gothic:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+<script>
+/* =====================================================================
+   ✏️  EDIT EVERYTHING HERE — this is the only part you need to change
+   ===================================================================== */
+const CONFIG = {
+  name: "FoFo",               // her name (shown big on the main screen)
+  nickname: "FoFo",              // what you call her (used in the letter & ending)
+  from: "Giga Chad",             // your name
+  age: 18,                      // used for "Episode 20" (set null to hide)
+  candles: 5,                    // how many candles on the cake
+
+  // optional: put an anime wallpaper in the "assets" folder and write its name here,
+  // e.g. "assets/bg.jpg". Leave "" for the built-in night-sky background.
+  background: "",
+
+  // optional: put an mp3 in "assets" (e.g. her favorite anime opening) — "assets/song.mp3"
+  music: "",
+
+  tagline: "celebrating another beautiful year of joy & dreams",
+
+  letter: [
+    "Dear {nickname},",
+    "Today the whole world got a little brighter, because it's the day you were born.",
+    "If life were an anime, you'd be the main character everyone roots for — kind, strong, and impossible not to like.",
+    "I hope this new year brings you adventures, laughter, and every dream you've been wishing for.",
+    "Happy birthday. Never stop being you. 🌸",
+    "P.S. This website took me more effort than all my homework combined. Be impressed. 😤",
+  ],
+
+  // reasons cards (tap to flip)
+  reasons: [
+    { front: "Your smile", back: "100% critical hit rate. Every. Single. Time." },
+    { front: "Your laugh", back: "Better than any anime opening. Yes, even THAT one." },
+    { front: "Your vibe", back: "Main character energy. Side characters could never." },
+    { front: "Your brain", back: "Big brain. Galaxy brain. Certified genius 🧠" },
+    { front: "Your kindness", back: "Heals more HP than any healer class." },
+    { front: "Just you", back: "Limited edition. Only 1 exists in the universe." },
+  ],
+
+  // 😹 candle memes: blow #1 and #2 "fail" and show these. Blow #3 always wins.
+  // Save the cat laughing memes into the "assets" folder with these names.
+  // (if an image is missing, a giant laughing emoji is shown instead)
+  // video = the meme clip in the "assets" folder (plays with its sound inside the popup)
+  memes: [
+    { video: "assets/cat1.mp4", top: "That was a blow??", bottom: "The candles didn't even notice 😹" },
+    { video: "assets/cat2.mp4", top: "Bro the candles are laughing at you", bottom: "Go eat something and try again 🍔" },
+  ],
+  laughSound: "assets/laugh.mp3",   // optional laughing sound (a funny fake laugh plays if missing)
+
+  // birthday gacha rewards — these are real coupons you have to honor 😅
+  // r = rarity: "SSR" (legendary), "SR" (epic), "R" (rare)
+  gacha: [
+    { r: "SSR", e: "🍕", t: "Unlimited Snacks Coupon", d: "Giga Chad pays. No questions asked." },
+    { r: "SSR", e: "👑", t: "Win-Any-Argument Card", d: "Valid for 24 hours. Use wisely." },
+    { r: "SR", e: "🎬", t: "Anime Marathon Pass", d: "You pick the anime. Zero complaints allowed." },
+    { r: "SR", e: "🧋", t: "Bubble Tea Voucher", d: "Large size. Extra pearls. Obviously." },
+    { r: "SR", e: "💬", t: "Compliment Pack x10", d: "Delivered on demand, 24/7." },
+    { r: "R", e: "🐸", t: "One (1) Terrible Joke", d: "Non-refundable. You've been warned." },
+    { r: "R", e: "📸", t: "Pro Photographer Mode", d: "I'll take 200 pics until one is perfect." },
+    { r: "R", e: "🍫", t: "Emergency Chocolate", d: "For bad days. Never expires." },
+  ],
+
+  // optional photos: put images in "assets" and list them here
+  // { src: "assets/photo1.jpg", caption: "That day we..." }
+  photos: [],
+};
+/* ===================================================================== */
+</script>
+
+<style>
+:root{
+  --neon:#b8ff3c;
+  --pink:#ff8fc8;
+  --pink-deep:#ff4fa3;
+  --sky1:#0b0a24;
+  --sky2:#24164f;
+  --sky3:#6a2c70;
+  --ink:#fff7fb;
+  --muted:#d9c9e8;
+  --card:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  font-family:"M PLUS Rounded 1c",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--sky1);
+}
+#bg{
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(1200px 600px at 80% 110%, rgba(255,120,190,.35), transparent 60%),
+    radial-gradient(900px 500px at 10% 100%, rgba(120,90,255,.35), transparent 60%),
+    linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 100%);
+  background-size:cover;background-position:center;
+}
+#bg.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,30,.55),rgba(10,8,30,.75))}
+canvas.layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#stars{z-index:1}
+#petals{z-index:3}
+#confetti{z-index:50}
+
+/* --- scenes --- */
+.scene{
+  position:fixed;inset:0;z-index:5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 16px 90px;text-align:center;
+  opacity:0;visibility:hidden;transform:scale(1.04);
+  transition:opacity .9s ease, transform .9s ease, visibility 0s linear .9s;
+  overflow-y:auto;
+}
+.scene.active{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease, transform .9s ease}
+
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:.25em;text-transform:uppercase;
+  padding:7px 14px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(0,0,0,.25);backdrop-filter:blur(6px);color:var(--muted);
+}
+.jp{font-family:"Zen Maru Gothic",sans-serif;letter-spacing:.2em;color:var(--pink);font-weight:700}
+h2.title{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(34px,7vw,64px);letter-spacing:.02em;line-height:1;margin:14px 0 8px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+p.sub{color:var(--muted);max-width:520px;line-height:1.6}
+
+.btn{
+  font:inherit;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--line);color:var(--ink);background:rgba(0,0,0,.35);
+  padding:13px 22px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);
+  transition:transform .2s, background .2s, box-shadow .2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.12)}
+.btn.primary{background:var(--neon);color:#162000;border-color:transparent;box-shadow:0 0 30px rgba(184,255,60,.45)}
+.btn.primary:hover{background:#cbff6b}
+.btn.pink{background:var(--pink-deep);border-color:transparent;box-shadow:0 0 30px rgba(255,79,163,.5)}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+
+/* --- intro (anime episode card) --- */
+#intro{background:#000}
+#intro .ep{font-family:Anton,sans-serif;font-size:clamp(18px,3vw,26px);letter-spacing:.35em;color:var(--neon);opacity:0;animation:fadeUp 1s .3s forwards}
+#intro .ep-title{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(22px,5vw,42px);margin:18px 0 6px;min-height:1.3em}
+#intro .ep-jp{opacity:0;animation:fadeUp 1s 2.6s forwards}
+#intro .tap{margin-top:46px;opacity:0;animation:fadeUp 1s 3.4s forwards, pulse 2s 4.4s infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+
+/* --- hero --- */
+#hero h1{
+  font-family:Anton,sans-serif;font-weight:400;
+  font-size:clamp(54px,13vw,150px);line-height:.9;letter-spacing:.01em;
+  text-shadow:0 6px 40px rgba(0,0,0,.6);margin-top:18px;
+}
+#hero h1 span{display:inline-block;opacity:0;transform:translateY(40px) rotate(6deg)}
+#hero.active h1 span{animation:pop .7s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+#hero .name{
+  font-family:Yellowtail,cursive;font-size:clamp(60px,14vw,150px);line-height:1;
+  color:var(--neon);margin-top:-.15em;transform:rotate(-6deg);
+  text-shadow:0 0 18px rgba(184,255,60,.55),0 0 50px rgba(184,255,60,.25);
+  opacity:0;
+}
+#hero.active .name{animation:nameIn 1s 1.3s forwards}
+@keyframes nameIn{from{opacity:0;transform:rotate(-6deg) scale(.6)}to{opacity:1;transform:rotate(-6deg) scale(1)}}
+#hero .tag{font-family:Caveat,cursive;font-size:clamp(22px,4vw,32px);color:#fff;margin-top:18px;opacity:0}
+#hero.active .tag{animation:fadeUp 1s 2s forwards}
+#hero .row{opacity:0}
+#hero.active .row{animation:fadeUp 1s 2.5s forwards}
+.hl{color:var(--neon);font-weight:800}
+
+/* --- cake --- */
+.cake-wrap{position:relative;margin:40px auto 10px;width:260px;height:250px}
+.plate{position:absolute;bottom:0;left:-20px;right:-20px;height:26px;border-radius:50%;background:linear-gradient(#fff,#cfc3e6);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:18px 18px 12px 12px}
+.tier.t1{bottom:14px;width:240px;height:90px;background:linear-gradient(#ffb3d6,#ff7fbb)}
+.tier.t2{bottom:98px;width:180px;height:72px;background:linear-gradient(#fff0f7,#ffd1e6)}
+.tier .drip{position:absolute;top:0;left:0;right:0;height:26px;border-radius:18px 18px 0 0;
+  background:radial-gradient(circle at 10px 22px,transparent 0) ,#fff;
+  -webkit-mask:radial-gradient(14px 16px at 14px 100%,transparent 98%,#000) 0 0/28px 100% repeat-x;
+          mask:radial-gradient(14px 16px at 14px 100%,transparent 98%,#000) 0 0/28px 100% repeat-x;
+}
+.tier.t2 .drip{background:var(--pink-deep)}
+.tier .dots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:space-around}
+.tier .dots i{width:9px;height:9px;border-radius:50%;background:#fff;opacity:.85}
+.tier.t2 .dots i{background:var(--pink-deep)}
+.candles{position:absolute;bottom:168px;left:50%;transform:translateX(-50%);display:flex;gap:16px}
+.candle{position:relative;width:12px;height:46px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 6px,#8fd3ff 6px 12px);cursor:pointer}
+.candle::before{content:"";position:absolute;top:-8px;left:5px;width:2px;height:8px;background:#333}
+.flame{position:absolute;top:-34px;left:50%;width:16px;height:28px;margin-left:-8px;
+  background:radial-gradient(ellipse at 50% 70%,#fff 0 20%,#ffe46b 35%,#ff9a1f 65%,transparent 72%);
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  filter:drop-shadow(0 0 10px #ffb43b) drop-shadow(0 0 22px rgba(255,170,40,.6));
+  animation:flicker .12s infinite alternate;transform-origin:50% 100%;transition:opacity .3s, transform .3s}
+@keyframes flicker{from{transform:scale(1) rotate(-2deg)}to{transform:scale(1.06,1.12) rotate(2deg)}}
+.candle.out .flame{opacity:0;transform:scale(.2)}
+.smoke{position:absolute;top:-30px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:rgba(220,220,220,.7);opacity:0}
+.candle.out .smoke{animation:smoke 1.6s ease-out forwards}
+@keyframes smoke{0%{opacity:.8;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) translateX(10px) scale(4)}}
+.mic-meter{width:220px;height:8px;border-radius:99px;background:rgba(255,255,255,.15);margin:18px auto 0;overflow:hidden}
+.mic-meter b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--neon));transition:width .08s}
+#cakeStatus{min-height:1.6em;margin-top:12px;color:var(--muted)}
+
+/* --- letter --- */
+.envelope{position:relative;width:min(320px,86vw);height:210px;margin:30px auto 0;cursor:pointer;perspective:900px}
+.env-back{position:absolute;inset:0;background:#f6c7dc;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.env-front{position:absolute;inset:0;border-radius:10px;z-index:3;
+  background:linear-gradient(to top right,#ffd9ea 50%,transparent 50.5%) left/50.5% 100% no-repeat,
+             linear-gradient(to top left,#ffd2e6 50%,transparent 50.5%) right/50.5% 100% no-repeat}
+.env-flap{position:absolute;top:0;left:0;right:0;height:120px;z-index:4;transform-origin:top;transition:transform .8s ease, z-index 0s .4s;
+  background:linear-gradient(to bottom right,#ffbcd9 50%,transparent 50.5%) left/50.5% 100% no-repeat,
+             linear-gradient(to bottom left,#ffbcd9 50%,transparent 50.5%) right/50.5% 100% no-repeat}
+.seal{position:absolute;top:92px;left:50%;margin-left:-22px;width:44px;height:44px;border-radius:50%;background:var(--pink-deep);z-index:5;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:opacity .3s}
+.env-paper{position:absolute;left:14px;right:14px;top:14px;height:170px;background:#fffaf3;border-radius:6px;z-index:2;transition:transform .9s .5s ease}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0}
+.envelope.open .env-paper{transform:translateY(-110px)}
+.letter{
+  display:none;max-width:560px;width:100%;margin:10px auto 0;
+  background:#fffaf3;color:#4a2b3d;border-radius:14px;padding:30px 26px;text-align:left;
+  font-family:Caveat,cursive;font-size:clamp(22px,4.4vw,27px);line-height:1.35;
+  box-shadow:0 30px 70px rgba(0,0,0,.5);
+  background-image:repeating-linear-gradient(transparent 0 35px,rgba(255,79,163,.15) 35px 36px);
+}
+.letter p{margin-bottom:10px;min-height:1em}
+.letter .sign{text-align:right;color:var(--pink-deep);font-weight:700}
+.caret{display:inline-block;width:2px;height:1em;background:#4a2b3d;vertical-align:-3px;animation:blink .7s infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* --- reasons / memories --- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:720px;width:100%;margin-top:26px}
+.flip{perspective:800px;height:150px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);overflow:hidden}
+.face.f{background:linear-gradient(145deg,rgba(255,143,200,.32),rgba(120,90,255,.32));transform:rotateY(0deg)}
+.face.f b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.04em}
+.face.f small{color:var(--muted);font-size:11px;margin-top:6px;letter-spacing:.15em}
+.face.f .num{position:absolute;top:10px;left:14px;font-family:Anton,sans-serif;color:var(--neon);font-size:14px}
+.face.b{background:var(--neon);color:#1d2a00;transform:rotateY(180deg);font-weight:800;line-height:1.4}
+.photos{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:26px;max-width:900px}
+.polaroid{background:#fff;padding:10px 10px 38px;border-radius:4px;width:170px;box-shadow:0 15px 35px rgba(0,0,0,.45);color:#333;font-family:Caveat,cursive;font-size:20px;position:relative}
+.polaroid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#eee}
+.polaroid span{position:absolute;left:0;right:0;bottom:6px}
+.polaroid:nth-child(odd){transform:rotate(-4deg)}.polaroid:nth-child(even){transform:rotate(3deg)}
+
+/* --- wish --- */
+.wish-box{width:min(460px,100%);margin-top:26px}
+.wish-box textarea{width:100%;min-height:110px;resize:none;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font:inherit;padding:16px;font-size:16px;outline:none;backdrop-filter:blur(6px)}
+.wish-box textarea:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(184,255,60,.2)}
+.lantern{position:fixed;z-index:20;width:46px;height:60px;left:50%;bottom:20%;margin-left:-23px;border-radius:40% 40% 30% 30%;
+  background:radial-gradient(circle at 50% 70%,#fff3b0,#ffb347 55%,#ff6a3d);
+  box-shadow:0 0 30px #ffb347,0 0 80px rgba(255,160,60,.6);animation:rise 5s ease-in forwards}
+@keyframes rise{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-90vh) translateX(40px) scale(.3);opacity:0}}
+.shoot{position:fixed;z-index:2;top:12%;left:-10%;width:180px;height:2px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;
+  filter:drop-shadow(0 0 6px #fff);animation:shoot 1.4s ease-out forwards;transform:rotate(18deg)}
+@keyframes shoot{to{left:110%;top:40%;opacity:0}}
+
+/* --- ending credits --- */
+#ending{overflow:hidden}
+.credits{position:absolute;left:0;right:0;top:100%;text-align:center;animation:none}
+#ending.active .credits{animation:roll 26s linear forwards}
+@keyframes roll{to{transform:translateY(calc(-100% - 100vh))}}
+.credits h3{font-family:Anton,sans-serif;font-weight:400;letter-spacing:.3em;color:var(--neon);font-size:14px;margin-top:40px}
+.credits p{font-size:22px;margin-top:6px}
+.credits .big{font-family:Yellowtail,cursive;font-size:clamp(56px,12vw,110px);color:var(--pink);margin:40px 0 0}
+.fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.5s}
+.fin.show{opacity:1;pointer-events:auto}
+#ending:has(.fin.show) .credits{opacity:0;transition:opacity 1s}
+.tbc{font-family:Anton,sans-serif;font-size:clamp(26px,6vw,52px);letter-spacing:.06em;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;padding:0 16px;text-align:center}
+.fin .row{padding:0 16px}
+.tbc .arrow{display:inline-block;background:var(--neon);color:#162000;padding:6px 26px 6px 18px;clip-path:polygon(0 0,82% 0,100% 50%,82% 100%,0 100%,8% 50%);font-size:.6em}
+
+/* --- nav --- */
+#nav{position:fixed;left:0;right:0;bottom:18px;z-index:30;display:flex;justify-content:center;align-items:center;gap:10px;opacity:0;transition:opacity .6s;pointer-events:none}
+#nav.show{opacity:1;pointer-events:auto}
+#dots{display:flex;gap:7px}
+#nav{pointer-events:none!important}
+#dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.3);transition:all .3s}
+#dots i.on{width:24px;background:var(--neon)}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.4);color:#fff;cursor:pointer;font-size:16px;backdrop-filter:blur(6px)}
+#musicBtn{position:fixed;top:16px;right:16px;z-index:30;display:none}
+
+/* --- intro question / runaway button --- */
+#askBox{margin-top:40px;opacity:0;animation:fadeUp 1s 3.4s forwards}
+#askBox p{font-size:18px;font-weight:800;margin-bottom:6px}
+#noBtn{transition:left .25s, top .25s, transform .2s}
+#noBtn.run{position:fixed;z-index:40}
+
+/* --- achievements --- */
+#toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(360px,92vw)}
+.toast{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:rgba(15,10,35,.94);border:1px solid var(--neon);border-radius:14px;padding:10px 14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 20px rgba(184,255,60,.25);animation:toastIn .5s cubic-bezier(.2,1.4,.4,1), toastOut .4s 3.8s forwards}
+.toast .ic{font-size:28px}
+.toast small{display:block;font-size:10px;letter-spacing:.2em;color:var(--neon);font-weight:800}
+.toast b{font-size:14px}
+@keyframes toastIn{from{opacity:0;transform:translateY(-24px) scale(.9)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-24px)}}
+
+/* --- level up modal --- */
+.modal{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;background:rgba(5,3,20,.72);backdrop-filter:blur(4px);padding:16px}
+.modal.show{display:flex}
+.lvl{background:linear-gradient(160deg,#1d1446,#3a1a55);border:2px solid var(--neon);border-radius:22px;padding:26px 22px;width:min(390px,100%);text-align:center;
+  animation:popIn .6s cubic-bezier(.2,1.5,.4,1);box-shadow:0 0 60px rgba(184,255,60,.35)}
+.lvl h3{font-family:Anton,sans-serif;font-weight:400;font-size:46px;color:var(--neon);letter-spacing:.05em;line-height:1}
+.lvl .from{font-size:24px;font-weight:800;margin:8px 0 14px}
+.lvl .from s{opacity:.5}
+.stat{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:8px 0;border-bottom:1px dashed var(--line);text-align:left;opacity:0;animation:fadeUp .4s forwards}
+.stat em{color:var(--neon);font-style:normal;font-weight:800;white-space:nowrap}
+@keyframes popIn{from{transform:scale(.5);opacity:0}}
+
+/* --- gacha --- */
+.gcard{width:210px;height:280px;margin:24px auto 0;perspective:900px}
+.gcard-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.gcard.flipped .gcard-in{transform:rotateY(180deg)}
+.gface{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+.gback{background:repeating-linear-gradient(45deg,#2a1b5c 0 12px,#33216e 12px 24px);border:3px solid var(--pink);font-size:64px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.gback small{font-size:12px;letter-spacing:.3em;color:var(--pink);font-weight:800;margin-top:10px}
+.gfront{transform:rotateY(180deg);background:#fff;color:#2a1640;border:4px solid #8fd3ff}
+.gfront .rar{font-family:Anton,sans-serif;font-size:36px;line-height:1}
+.gfront .stars{font-size:14px;letter-spacing:2px}
+.gfront .em{font-size:60px;margin:8px 0}
+.gfront b{font-size:17px;line-height:1.2}
+.gfront small{font-size:12px;color:#6b5a7a;margin-top:8px;line-height:1.4}
+.gcard.shake .gcard-in{animation:gshake .7s}
+@keyframes gshake{15%{transform:rotate(-7deg) scale(1.03)}35%{transform:rotate(7deg)}55%{transform:rotate(-5deg) scale(1.05)}75%{transform:rotate(5deg)}}
+.r-SSR .gfront{border-color:#ffc928;background:linear-gradient(160deg,#fff8d6,#ffe08a)} .r-SSR .rar{color:#d99a00}
+.r-SR .gfront{border-color:#c084fc;background:linear-gradient(160deg,#f6ecff,#e3c9ff)} .r-SR .rar{color:#9333ea}
+.r-R .rar{color:#2b8fd6}
+.gcard.r-SSR.flipped{filter:drop-shadow(0 0 30px #ffd34d)}
+.gcard.r-SR.flipped{filter:drop-shadow(0 0 22px #c084fc)}
+/* gacha card: keep everything inside the card (iPhone fix) */
+.gface{overflow:hidden;gap:2px}
+.gback{transform:rotateY(0deg)}
+.gfront .rar{font-size:30px}
+.gfront .stars{font-size:12px}
+.gfront .em{font-size:46px;margin:4px 0;line-height:1.1}
+.gfront b{font-size:16px;line-height:1.3;padding-bottom:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gfront small{font-size:12px;margin-top:4px;line-height:1.4;padding-bottom:1px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#gachaMsg{min-height:2.8em;display:flex;align-items:center;justify-content:center;padding:0 8px}
+#inv{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-content:flex-start;margin-top:16px;max-width:560px;min-height:76px}
+#inv span{font-size:12px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--line)}
+#gachaMsg{margin-top:10px;font-weight:800}
+
+/* --- blow power bar --- */
+.power{width:min(320px,90vw);margin:16px auto 0;text-align:left}
+.power-label{display:flex;justify-content:space-between;font-family:Anton,sans-serif;letter-spacing:.15em;font-size:13px;margin-bottom:6px}
+.power-bar{position:relative;height:22px;border-radius:99px;background:rgba(0,0,0,.45);border:2px solid var(--line);overflow:hidden}
+.power-bar b{position:absolute;top:0;bottom:0;left:0;width:0;background:linear-gradient(90deg,#8fd3ff,var(--pink) 45%,#ff5a3c 75%,var(--neon));background-size:320px 100%;transition:width .12s}
+.power-bar i{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.35)}
+.power-bar.hp b{background:linear-gradient(90deg,#ff5a3c,#ffd34d 50%,var(--neon));background-size:320px 100%;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.power-marks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
+.candles.windy .flame{animation:windy .12s infinite alternate}
+@keyframes windy{from{transform:rotate(-30deg) scale(.85,1.1)}to{transform:rotate(-55deg) scale(.6,1)}}
+.shake-screen{animation:scr .45s!important}
+@keyframes scr{20%{transform:translate(-9px,4px)}40%{transform:translate(9px,-4px)}60%{transform:translate(-6px,-2px)}80%{transform:translate(6px,2px)}}
+
+/* --- meme popup --- */
+.meme{background:#111;border:3px solid #fff;border-radius:14px;padding:14px;width:min(400px,100%);text-align:center;animation:popIn .4s cubic-bezier(.2,1.5,.4,1)}
+.meme-cap{font-family:Anton,Impact,sans-serif;font-size:clamp(24px,6.5vw,32px);line-height:1.05;color:#fff;text-transform:uppercase;letter-spacing:.02em;
+  text-shadow:2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000;margin:6px 0}
+.meme-img{margin:8px 0;border-radius:8px;overflow:hidden;background:#222;min-height:200px;display:grid;place-items:center}
+.meme-img.vid{position:relative;min-height:0;background:#000}
+.meme-img.vid video{display:block;width:100%;max-height:46vh;object-fit:contain;margin:0 auto}
+.yt-tap{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;white-space:nowrap;
+  font:inherit;font-weight:800;font-size:14px;padding:14px 20px;border-radius:999px;border:0;background:var(--neon);color:#162000;box-shadow:0 0 30px rgba(184,255,60,.6);cursor:pointer}
+.meme-img img{width:100%;max-height:320px;object-fit:cover;display:block}
+.meme-img .fall{font-size:140px;animation:laughShake .22s infinite}
+@keyframes laughShake{0%{transform:rotate(-9deg)}50%{transform:rotate(9deg) translateY(-8px)}100%{transform:rotate(-9deg)}}
+
+/* --- feed game --- */
+.feed-face{font-size:110px;margin-top:14px;line-height:1;user-select:none}
+.feed-face.chomp{animation:chomp .35s}
+@keyframes chomp{30%{transform:scale(1.25,.8)}60%{transform:scale(.9,1.12)}}
+.foods{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:480px;margin-top:18px}
+.food{font-size:36px;width:62px;height:62px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.08);cursor:pointer;transition:transform .15s, opacity .3s;font-family:inherit}
+.food:hover{transform:scale(1.12) rotate(-6deg)}
+.food.eaten{opacity:.15;pointer-events:none;transform:scale(.8)}
+.flying{position:fixed;z-index:45;font-size:38px;pointer-events:none;transition:left .55s cubic-bezier(.4,0,.6,1), top .55s cubic-bezier(.5,-0.6,.7,1), transform .55s}
+.plus{position:fixed;z-index:46;font-family:Anton,sans-serif;font-size:28px;color:var(--neon);pointer-events:none;animation:plusUp 1s forwards;text-shadow:0 2px 8px #000}
+@keyframes plusUp{to{transform:translateY(-70px);opacity:0}}
+#feedMsg{min-height:1.6em;margin-top:12px;font-weight:800}
+.quest{margin:18px auto 0;max-width:440px;background:linear-gradient(160deg,#3b2a12,#5a3d17);border:2px solid #ffd34d;border-radius:16px;padding:18px;text-align:left;animation:popIn .5s cubic-bezier(.2,1.5,.4,1)}
+.quest small{color:#ffd34d;letter-spacing:.2em;font-weight:800;font-size:11px}
+.quest p{margin-top:8px;line-height:1.5}
+
+/* --- mascot --- */
+#mascot{position:fixed;left:14px;bottom:70px;z-index:35;font-size:46px;cursor:pointer;display:none;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5));animation:bob 2.4s ease-in-out infinite;user-select:none}
+#mascot.show{display:block}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+#bubble{position:fixed;left:16px;bottom:130px;z-index:36;max-width:230px;background:#fff;color:#2a1640;font-weight:800;font-size:14px;line-height:1.35;padding:10px 14px;border-radius:16px 16px 16px 4px;
+  box-shadow:0 10px 25px rgba(0,0,0,.4);opacity:0;transform:translateY(8px) scale(.9);transition:all .3s;pointer-events:none;text-align:left}
+#bubble.show{opacity:1;transform:none}
+.wiggle{animation:wig .6s!important}
+@keyframes wig{20%{transform:rotate(-12deg) scale(1.1)}40%{transform:rotate(10deg)}60%{transform:rotate(-8deg) scale(1.15)}80%{transform:rotate(6deg)}}
+
+/* ===== phone-first tweaks ===== */
+.scene{justify-content:flex-start}
+.scene{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#nav{bottom:calc(18px + env(safe-area-inset-bottom))}
+#sndBtn{top:calc(16px + env(safe-area-inset-top))!important}
+.scene > *{flex-shrink:0}          /* never squash cards/cake on short screens (iPhone with Safari bars) — scroll instead */
+.scene > :first-child{margin-top:auto}
+.scene > :last-child{margin-bottom:auto}
+button{touch-action:manipulation}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+textarea{-webkit-user-select:text;user-select:text}
+@media (max-width:600px){
+  .scene{padding:66px 16px 84px}
+  .kicker{letter-spacing:.14em;font-size:10px;padding:6px 12px}
+  p.sub{font-size:14px}
+  .btn{padding:12px 18px;font-size:12px}
+  .row{gap:10px;margin-top:20px}
+  /* on phones Mochi sits top-right so he never covers buttons */
+  #mascot{font-size:34px;left:auto;right:12px;top:10px;bottom:auto}
+  #bubble{left:auto;right:12px;top:60px;bottom:auto;font-size:13px;max-width:210px;border-radius:16px 4px 16px 16px}
+  #musicBtn{right:60px}
+  .cake-wrap{margin-top:24px;transform:scale(.92)}
+  .feed-face{font-size:90px}
+  .food{width:56px;height:56px;font-size:32px}
+  .cards{grid-template-columns:repeat(2,1fr);gap:10px}
+  .flip{height:135px}
+  .face.f b{font-size:19px}
+  .face.b{font-size:13px}
+  .gcard{width:200px;height:270px;margin-top:18px}
+  .letter{padding:22px 18px}
+  .credits p{font-size:19px}
+  #hero h1{margin-top:10px}
+}
+
+/* short screens (iPhone with Safari bars, iPhone SE): make the big pieces a bit smaller */
+@media (max-width:600px) and (max-height:720px){
+  .cake-wrap{zoom:.82;margin-top:16px}
+  .feed-face{font-size:76px}
+  .gcard{width:190px;height:258px}
+  h2.title{font-size:32px;margin:10px 0 6px}
+  .scene{padding-top:60px}
+}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="stars" class="layer"></canvas>
+<canvas id="petals" class="layer"></canvas>
+<canvas id="confetti" class="layer"></canvas>
+<audio id="music" loop></audio>
+<button id="musicBtn" class="icon-btn" title="Music">♪</button>
+
+<!-- 0. INTRO — anime episode title card -->
+<section class="scene active" id="intro">
+  <div class="ep" id="epNum">EPISODE</div>
+  <div class="ep-title" id="epTitle"></div>
+  <div class="ep-jp jp">お誕生日おめでとう</div>
+  <div id="askBox">
+    <p>Are you ready for your birthday episode?</p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" id="startBtn">▶ YES!</button>
+      <button class="btn" id="noBtn">No</button>
+    </div>
+  </div>
+</section>
+
+<!-- 1. HERO -->
+<section class="scene" id="hero">
+  <div class="kicker">🌸 Special birthday celebration · <span id="year"></span></div>
+  <h1 id="hbd"></h1>
+  <div class="name" id="heroName"></div>
+  <div class="tag" id="heroTag"></div>
+  <div class="row">
+    <button class="btn primary" data-go="cake" style="font-size:15px;padding:16px 30px">🎂 Let's start the party!</button>
+  </div>
+</section>
+
+<!-- 2. CAKE -->
+<section class="scene" id="cake">
+  <div class="kicker">Chapter 1</div>
+  <h2 class="title">Make a wish &amp; blow!</h2>
+  <p class="sub">Blow into your microphone 🎤 — or smash the BLOW button.</p>
+  <div class="cake-wrap">
+    <div class="candles" id="candles"></div>
+    <div class="tier t2"><div class="drip"></div><div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="tier t1"><div class="drip"></div><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="plate"></div>
+  </div>
+  <div class="power">
+    <div class="power-label"><span>💨 BLOW POWER</span><span id="powerPct">0%</span></div>
+    <div class="power-bar"><b id="powerFill"></b><i style="left:33%"></i><i style="left:66%"></i></div>
+    <div class="power-marks"><span>🤏 whisper</span><span>😮‍💨 meh</span><span>🐉 DRAGON</span></div>
+  </div>
+  <div id="cakeStatus"></div>
+  <div class="row">
+    <button class="btn primary" id="blowBtn">🌬️ BLOW!</button>
+    <button class="btn pink" id="micBtn">🎤 Use microphone</button>
+    <button class="btn primary" id="cakeNext" data-go="feed" style="display:none">Next ➜</button>
+  </div>
+</section>
+
+<!-- 2b. FEED (go eat!) -->
+<section class="scene" id="feed">
+  <div class="kicker">Chapter 2 · ⚠️ Emergency</div>
+  <h2 class="title">Low battery detected 🪫</h2>
+  <p class="sub">Scientists confirm: you're so light, a strong wind could blow you all the way to Japan 🍃🗾<br>Tap the food to feed the main character!</p>
+  <div class="feed-face" id="feedFace">😩</div>
+  <div class="power" style="margin-top:12px">
+    <div class="power-label"><span>⚡ ENERGY</span><span id="hpPct">3%</span></div>
+    <div class="power-bar hp"><b id="hpFill" style="width:3%"></b></div>
+  </div>
+  <div id="feedMsg">Status: running on air and vibes 😮‍💨</div>
+  <div class="foods" id="foods"></div>
+  <div class="quest" id="quest" style="display:none">
+    <small>📜 NEW DAILY QUEST</small>
+    <p><b>Go eat a REAL meal today.</b><br>Not 3 fries. Not "I'm not hungry". A real, full, delicious meal. 🍽️</p>
+    <p style="font-size:13px;opacity:.8">Reward: <span id="questFrom"></span> stops nagging you (maybe).<br>Failure penalty: Mochi will be very disappointed 😾</p>
+    <div class="row" style="margin-top:14px;justify-content:flex-start">
+      <button class="btn primary questBtn">✅ Accept quest</button>
+      <button class="btn pink questBtn">✅ Accept quest (but louder)</button>
+    </div>
+  </div>
+  <div class="row"><button class="btn primary" id="feedNext" data-go="letter" style="display:none">Next ➜</button></div>
+</section>
+
+<!-- 3. LETTER -->
+<section class="scene" id="letter">
+  <div class="kicker">Chapter 3</div>
+  <h2 class="title">A letter for you</h2>
+  <p class="sub" id="envHint">Tap the envelope to open it 💌</p>
+  <div class="envelope" id="envelope">
+    <div class="env-back"></div><div class="env-paper"></div>
+    <div class="env-front"></div><div class="env-flap"></div><div class="seal">💗</div>
+  </div>
+  <div class="letter" id="letterBox"></div>
+  <div class="row"><button class="btn primary" id="letterNext" data-go="reasons" style="display:none">Next ➜</button></div>
+</section>
+
+<!-- 4. REASONS + MEMORIES -->
+<section class="scene" id="reasons">
+  <div class="kicker">Chapter 4</div>
+  <h2 class="title">Why you're the main character</h2>
+  <p class="sub" id="cardsHint">Tap each card ✨ (all 6 to continue)</p>
+  <div class="cards" id="cards"></div>
+  <div class="photos" id="photos"></div>
+  <div class="row"><button class="btn primary" id="reasonsNext" data-go="gacha" style="display:none">Next ➜</button></div>
+</section>
+
+<!-- 4b. GACHA -->
+<section class="scene" id="gacha">
+  <div class="kicker">Chapter 5 · Bonus round</div>
+  <h2 class="title">Birthday Gacha 🎰</h2>
+  <p class="sub">You have <b class="hl" id="pulls">3</b> free pulls. Every reward is a <b>real coupon</b>, redeemable from <span id="gachaFrom"></span>. Screenshot it as proof 📸</p>
+  <div class="gcard" id="gcard">
+    <div class="gcard-in">
+      <div class="gface gback">🎁<small>PULL ME</small></div>
+      <div class="gface gfront"><div class="rar" id="gRar"></div><div class="stars" id="gStars"></div><div class="em" id="gEm"></div><b id="gT"></b><small id="gD"></small></div>
+    </div>
+  </div>
+  <div id="gachaMsg"></div>
+  <div class="row"><button class="btn pink" id="pullBtn">✨ PULL!</button></div>
+  <div id="inv"></div>
+  <div class="row"><button class="btn primary" id="gachaNext" data-go="wish" style="display:none">Next ➜</button></div>
+</section>
+
+<!-- 5. WISH -->
+<section class="scene" id="wish">
+  <div class="kicker">Chapter 6</div>
+  <h2 class="title">Send a wish to the stars</h2>
+  <p class="sub">Write your birthday wish. Only the stars will read it. 🌙</p>
+  <div class="wish-box"><textarea id="wishText" maxlength="300" placeholder="I wish..."></textarea></div>
+  <div class="row"><button class="btn primary" id="wishBtn">🏮 Release lantern</button></div>
+  <p class="sub" id="wishDone" style="margin-top:18px;min-height:1.6em"></p>
+  <div class="row"><button class="btn" id="wishNext" data-go="ending" style="display:none">Final scene ➜</button></div>
+</section>
+
+<!-- 6. ENDING -->
+<section class="scene" id="ending">
+  <div class="credits" id="credits"></div>
+  <div class="fin" id="fin">
+    <div class="tbc">To be continued <span class="arrow">NEXT YEAR</span></div>
+    <p class="sub" style="margin-top:16px">Happy birthday, <span class="hl" id="finName"></span> 💚</p>
+    <div class="row"><button class="btn primary" id="replay">↺ Watch again</button><button class="btn" id="party">🎉 More confetti</button></div>
+  </div>
+</section>
+
+<div id="toasts"></div>
+<div class="modal" id="lvlModal">
+  <div class="lvl">
+    <div class="kicker" style="color:var(--neon)">⚡ System message</div>
+    <h3 style="margin-top:14px">LEVEL UP!</h3>
+    <div class="from"><s id="lvlOld"></s> ➜ <span class="hl" id="lvlNew"></span></div>
+    <div id="lvlStats"></div>
+    <button class="btn primary" id="lvlOk" style="margin-top:20px">Claim rewards 🎁</button>
+  </div>
+</div>
+<div class="modal" id="memeModal">
+  <div class="meme">
+    <div class="meme-cap" id="memeTop"></div>
+    <div class="meme-img" id="memeImg"></div>
+    <div class="meme-cap" id="memeBot"></div>
+    <button class="btn primary" id="memeOk" style="margin-top:10px">Try again 😤</button>
+  </div>
+</div>
+<button id="sndBtn" class="icon-btn" title="Sound on/off" style="position:fixed;top:16px;left:16px;z-index:30;display:none">🔊</button>
+<div id="mascot" title="Mochi">🐱</div>
+<div id="bubble"></div>
+
+<nav id="nav">
+  <div id="dots"></div>
+</nav>
+
+<script>
+const $ = s => document.querySelector(s);
+const C = CONFIG;
+const fill = s => s.replace(/\{nickname\}/g, C.nickname).replace(/\{name\}/g, C.name);
+
+/* ---------- setup text ---------- */
+document.title = `Happy Birthday, ${C.name} ✨`;
+$("#year").textContent = new Date().getFullYear();
+$("#epNum").textContent = C.age ? `EPISODE ${C.age}` : "SPECIAL EPISODE";
+{ let k = 0;
+  $("#hbd").innerHTML = ["HAPPY", "BIRTHDAY"].map(w => `<b style="white-space:nowrap;font-weight:400">` +
+    w.split("").map(c => `<span style="animation-delay:${(k++) * 0.06}s">${c}</span>`).join("") + `</b>`).join(" "); }
+$("#heroName").textContent = C.name;
+$("#heroTag").textContent = C.tagline;
+$("#finName").textContent = C.nickname;
+if (C.background) { $("#bg").style.backgroundImage = `url("${C.background}")`; $("#bg").classList.add("photo"); }
+
+/* ---------- typewriter ---------- */
+function typeInto(el, text, speed = 38) {
+  return new Promise(res => {
+    let i = 0; const caret = document.createElement("span"); caret.className = "caret";
+    el.textContent = ""; el.appendChild(caret);
+    (function step() {
+      if (i < text.length) { caret.insertAdjacentText("beforebegin", text[i++]); if (current !== "intro" && i % 2) snd("type"); setTimeout(step, speed); }
+      else { caret.remove(); res(); }
+    })();
+  });
+}
+setTimeout(() => typeInto($("#epTitle"), `The Day ${C.name} Was Born`, 70), 1000);
+
+/* ---------- scenes ---------- */
+const order = ["hero", "cake", "feed", "letter", "reasons", "gacha", "wish", "ending"];
+let current = "intro";
+order.forEach(() => $("#dots").appendChild(document.createElement("i")));   // progress dots only (not clickable)
+function go(id) {
+  if (id === current) return;
+  $("#" + current).classList.remove("active");
+  current = id;
+  const el = $("#" + id);
+  if (id === "ending") { el.classList.remove("active"); void el.offsetWidth; startEnding(); }
+  el.classList.add("active");
+  el.scrollTop = 0;
+  const idx = order.indexOf(id);
+  [...$("#dots").children].forEach((d, i) => d.classList.toggle("on", i === idx));
+  $("#nav").classList.toggle("show", idx >= 0);
+  if (id === "hero") setTimeout(() => burst(), 1500);
+  onScene(id);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+// no skipping: the only way forward is each step's own Next button (shown when the step is done)
+
+/* ---------- music ---------- */
+const music = $("#music");
+if (C.music) { music.src = C.music; $("#musicBtn").style.display = "block"; }
+$("#musicBtn").onclick = () => { music.paused ? music.play() : music.pause(); $("#musicBtn").style.opacity = music.paused ? .5 : 1; };
+$("#startBtn").onclick = () => {
+  if (C.music) music.play().catch(() => {});
+  snd("lvl"); go("hero");
+  $("#mascot").classList.add("show"); $("#sndBtn").style.display = "block";
+  setTimeout(() => achieve("🎂", "Survived 18 years", "Speedrun any% — no cheats used"), 3200);
+  if (noTries >= 3) setTimeout(() => achieve("🏃‍♀️", "Tried to escape your own birthday", `${noTries} attempts. Impossible.`), 5200);
+};
+
+/* ---------- canvases ---------- */
+function sizeCanvas(c) { const r = devicePixelRatio || 1; c.width = innerWidth * r; c.height = innerHeight * r; const x = c.getContext("2d"); x.setTransform(r, 0, 0, r, 0, 0); return x; }
+const starsC = $("#stars"), petalsC = $("#petals"), confC = $("#confetti");
+let sx, px, cx;
+function resize() { sx = sizeCanvas(starsC); px = sizeCanvas(petalsC); cx = sizeCanvas(confC); }
+resize(); addEventListener("resize", resize);
+
+const stars = Array.from({ length: 160 }, () => ({ x: Math.random(), y: Math.random() * .8, r: Math.random() * 1.4 + .2, t: Math.random() * 6 }));
+const petals = Array.from({ length: innerWidth < 600 ? 22 : 40 }, () => newPetal(true));
+function newPetal(any) {
+  return { x: Math.random() * innerWidth, y: any ? Math.random() * innerHeight : -20, s: Math.random() * 7 + 6,
+    vy: Math.random() * .7 + .4, vx: Math.random() * .8 - .2, a: Math.random() * 6, va: Math.random() * .03 + .01, sw: Math.random() * 2 };
+}
+let confetti = [];
+function burst(n = 160, x = innerWidth / 2, y = innerHeight * .45) {
+  const cols = ["#b8ff3c", "#ff8fc8", "#ff4fa3", "#ffffff", "#8fd3ff", "#ffe46b"];
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, sp = Math.random() * 9 + 4;
+    confetti.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, w: Math.random() * 6 + 4, h: Math.random() * 10 + 5,
+      r: Math.random() * 6, vr: Math.random() * .3 - .15, c: cols[i % cols.length], life: 1 });
+  }
+}
+function drawPetal(p) {
+  px.save(); px.translate(p.x, p.y); px.rotate(p.a);
+  px.scale(1, Math.abs(Math.cos(p.a * 1.3)) * .6 + .4);
+  const g = px.createLinearGradient(-p.s, 0, p.s, 0); g.addColorStop(0, "#ffd3e8"); g.addColorStop(1, "#ff9ccb");
+  px.fillStyle = g; px.beginPath();
+  px.moveTo(0, -p.s); px.bezierCurveTo(p.s, -p.s * .6, p.s * .8, p.s * .6, 0, p.s);
+  px.bezierCurveTo(-p.s * .8, p.s * .6, -p.s, -p.s * .6, 0, -p.s); px.fill(); px.restore();
+}
+let tick = 0;
+(function loop() {
+  tick++;
+  const W = innerWidth, H = innerHeight;
+  sx.clearRect(0, 0, W, H);
+  for (const s of stars) { sx.globalAlpha = .4 + Math.sin(tick * .03 + s.t) * .4 + .2; sx.fillStyle = "#fff"; sx.beginPath(); sx.arc(s.x * W, s.y * H, s.r, 0, 7); sx.fill(); }
+  sx.globalAlpha = 1;
+  px.clearRect(0, 0, W, H);
+  for (const p of petals) {
+    p.y += p.vy; p.x += p.vx + Math.sin(tick * .02 + p.sw) * .6; p.a += p.va;
+    if (p.y > H + 20 || p.x > W + 30) Object.assign(p, newPetal(false));
+    drawPetal(p);
+  }
+  cx.clearRect(0, 0, W, H);
+  confetti = confetti.filter(c => c.life > 0 && c.y < H + 40);
+  for (const c of confetti) {
+    c.vy += .22; c.vx *= .985; c.x += c.vx; c.y += c.vy; c.r += c.vr; c.life -= .004;
+    cx.save(); cx.translate(c.x, c.y); cx.rotate(c.r); cx.globalAlpha = Math.min(1, c.life * 2);
+    cx.fillStyle = c.c; cx.fillRect(-c.w / 2, -c.h / 2, c.w, Math.cos(c.r * 2) * c.h); cx.restore();
+  }
+  if (Math.random() < .002) shootingStar();
+  requestAnimationFrame(loop);
+})();
+function shootingStar() { const s = document.createElement("div"); s.className = "shoot"; s.style.top = (Math.random() * 25 + 5) + "%"; document.body.appendChild(s); setTimeout(() => s.remove(), 1500); }
+
+/* ---------- cake ---------- */
+const candlesEl = $("#candles");
+for (let i = 0; i < Math.max(1, Math.min(C.candles, 9)); i++) {
+  const c = document.createElement("div"); c.className = "candle";
+  c.innerHTML = `<div class="flame"></div><div class="smoke"></div>`;
+  c.onclick = () => blowAttempt();
+  candlesEl.appendChild(c);
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let attempt = 0, blowBusy = false, cakeDone = false, power = 0;
+function setPower(p) {
+  power = Math.max(0, Math.min(100, p));
+  $("#powerFill").style.width = power + "%";
+  $("#powerPct").textContent = Math.round(power) + "%";
+}
+async function animatePower(target, ms = 900) {
+  const start = power, t0 = performance.now(); let lastTick = 0;
+  while (true) {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    const e = 1 - Math.pow(1 - k, 3);
+    setPower(start + (target - start) * e);
+    if (performance.now() - lastTick > 70) { lastTick = performance.now(); snd("tick", power); }
+    if (k >= 1) break;
+    await wait(16);
+  }
+}
+async function blowAttempt() {
+  if (blowBusy || cakeDone || current !== "cake") return;
+  blowBusy = true; attempt++;
+  const meme = C.memes[attempt - 1];
+  const target = meme ? (attempt === 1 ? 27 : 61) : 100;
+  $("#cakeStatus").textContent = "💨💨💨";
+  candlesEl.classList.add("windy"); snd("wind");
+  await animatePower(target);
+  if (meme) {
+    if (attempt === 2) {               // trick candles: they go out… and come back 😈
+      candlesEl.classList.remove("windy");
+      candlesEl.querySelectorAll(".candle").forEach(c => c.classList.add("out")); snd("puff");
+      $("#cakeStatus").innerHTML = `<span class="hl">YES!! You did i—</span>`;
+      await wait(1100);
+      candlesEl.querySelectorAll(".candle").forEach(c => c.classList.remove("out")); snd("boing");
+      $("#cakeStatus").textContent = "…TRICK CANDLES?! 😈";
+      await wait(700);
+    } else {
+      await wait(400);
+      candlesEl.classList.remove("windy");
+      $("#cakeStatus").textContent = "Power level: WEAK 🤏";
+      await wait(300);
+    }
+    showMeme(meme);
+  } else {
+    // 3rd try = the one 🐉
+    $("#cakeStatus").innerHTML = `<span class="hl">MAXIMUM POWER!!! 🐉🔥</span>`;
+    $("#cake").classList.add("shake-screen"); setTimeout(() => $("#cake").classList.remove("shake-screen"), 500);
+    candlesEl.classList.remove("windy");
+    for (const c of candlesEl.querySelectorAll(".candle")) { c.classList.add("out"); snd("puff"); await wait(120); }
+    cakeDone = true; stopMic();
+    snd("airhorn");
+    burst(220); setTimeout(() => burst(160, innerWidth * .2, innerHeight * .4), 300); setTimeout(() => burst(160, innerWidth * .8, innerHeight * .4), 600);
+    await wait(900);
+    $("#cakeStatus").innerHTML = `<span class="hl">Okay okay… who fed you?? 💪 Your wish is on its way 🎉</span>`;
+    $("#blowBtn").style.display = $("#micBtn").style.display = "none"; $("#cakeNext").style.display = "inline-flex"; $("#cakeNext").scrollIntoView({ block: "center", behavior: "smooth" });
+    snd("ssr"); setTimeout(showLevelUp, 1200);
+  }
+}
+function showMeme(m) {
+  $("#memeTop").textContent = m.top; $("#memeBot").textContent = m.bottom;
+  const box = $("#memeImg"); box.innerHTML = ""; box.style.width = box.style.height = "";
+  box.classList.remove("yt");
+  const showImg = () => {
+    box.innerHTML = "";
+    const img = new Image(); img.alt = "";
+    img.onerror = () => { box.innerHTML = `<div class="fall">${attempt === 1 ? "😹" : "🤣"}</div>`; };
+    img.src = m.img || ""; box.appendChild(img);
+  };
+  $("#memeOk").textContent = attempt === 1 ? "Try again 😤" : "ONE MORE TIME 😤🔥";
+  $("#memeModal").classList.add("show");
+  const v = memeVideos[attempt - 1];
+  if (v) { playMemeVideo(box, v); buzz([80, 60, 80, 60, 200]); snd("fail"); }
+  else { showImg(); playLaugh(); }
+}
+
+/* ---------- meme video player (local mp4 files) ---------- */
+const memeVideos = C.memes.map(m => {
+  if (!m.video) return null;
+  const v = document.createElement("video");
+  v.src = m.video; v.preload = "auto"; v.loop = true; v.playsInline = true;
+  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+  return v;
+});
+// phones only allow sound after a tap → "unlock" the videos on her first taps
+let videosUnlocked = false;
+function unlockVideos() {
+  if (videosUnlocked) return; videosUnlocked = true;
+  memeVideos.forEach(v => { if (!v) return; try { const p = v.play(); v.pause(); v.currentTime = 0; p && p.catch(() => {}); } catch (e) {} });
+}
+["#startBtn", "#blowBtn", "#micBtn"].forEach(s => $(s).addEventListener("click", unlockVideos));
+function playMemeVideo(box, v) {
+  box.classList.add("vid");
+  box.innerHTML = ""; box.appendChild(v);
+  const tap = document.createElement("button"); tap.className = "yt-tap"; tap.textContent = "🔊 Tap to play the meme 😹";
+  box.appendChild(tap);
+  tap.onclick = () => { v.muted = muted; v.play().catch(() => {}); tap.style.display = "none"; };
+  v.currentTime = 0; v.muted = muted;
+  v.play().catch(() => { tap.style.display = "block"; });
+}
+function stopMemeVideo() { memeVideos.forEach(v => { if (v) { v.pause(); v.currentTime = 0; } }); }
+
+$("#memeOk").onclick = async () => {
+  $("#memeModal").classList.remove("show"); stopLaugh(); stopMemeVideo(); snd("pop");
+  $("#cakeStatus").textContent = attempt === 1 ? "Come on, you can do better 😤" : "Last chance… give it EVERYTHING 🔥";
+  await animatePower(0, 500);
+  setTimeout(() => { blowBusy = false; }, 600);
+};
+$("#blowBtn").onclick = () => blowAttempt();
+
+let micStream, audioCtx, micRaf;
+$("#micBtn").onclick = async () => {
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const an = audioCtx.createAnalyser(); an.fftSize = 512;
+    audioCtx.createMediaStreamSource(micStream).connect(an);
+    const data = new Uint8Array(an.frequencyBinCount);
+    $("#cakeStatus").textContent = "Listening… blow! 🌬️"; $("#micBtn").textContent = "🎤 Listening…";
+    let strong = 0;
+    (function listen() {
+      an.getByteFrequencyData(data);
+      let sum = 0; for (let i = 0; i < 40; i++) sum += data[i];   // low frequencies = blowing
+      const lvl = sum / 40;
+      if (!blowBusy && !cakeDone) {
+        setPower(Math.min(25, lvl / 4));                  // live wiggle on the bar
+        if (lvl > 95) { if (++strong > 6) { strong = 0; blowAttempt(); } } else strong = 0;
+      }
+      micRaf = requestAnimationFrame(listen);
+    })();
+  } catch (e) {
+    $("#cakeStatus").textContent = "Microphone not available — use the BLOW button 😊";
+  }
+};
+function stopMic() { cancelAnimationFrame(micRaf); micStream && micStream.getTracks().forEach(t => t.stop()); audioCtx && audioCtx.close(); micStream = audioCtx = null; }
+
+/* ---------- letter ---------- */
+let letterOpened = false;
+$("#envelope").onclick = async () => {
+  if (letterOpened) return; letterOpened = true;
+  $("#envelope").classList.add("open"); $("#envHint").textContent = ""; snd("paper");
+  await new Promise(r => setTimeout(r, 1500));
+  $("#envelope").style.display = "none";
+  const box = $("#letterBox"); box.style.display = "block";
+  for (const line of C.letter) {
+    const p = document.createElement("p"); box.appendChild(p);
+    p.scrollIntoView({ block: "nearest", behavior: "smooth" });          // keep the typing line on screen (phones)
+    await typeInto(p, fill(line), 32); await new Promise(r => setTimeout(r, 250));
+  }
+  const s = document.createElement("p"); s.className = "sign"; box.appendChild(s); await typeInto(s, `— ${C.from} 💗`, 50);
+  $("#letterNext").style.display = "inline-flex";
+  $("#letterNext").scrollIntoView({ block: "center", behavior: "smooth" });
+  achieve("📜", "Read the whole letter", "Didn't skip a single word. Respect.");
+};
+
+/* ---------- reasons + photos ---------- */
+C.reasons.forEach((r, i) => {
+  const d = document.createElement("div"); d.className = "flip";
+  d.innerHTML = `<div class="flip-in"><div class="face f"><span class="num">0${i + 1}</span><b>${r.front}</b><small>TAP</small></div><div class="face b">${r.back}</div></div>`;
+  d.onclick = () => {
+    d.classList.toggle("on");
+    if (d.classList.contains("on")) {
+      d.dataset.seen = 1; snd("pop");
+      const b = d.getBoundingClientRect(); burst(30, b.left + b.width / 2, b.top + b.height / 2);
+      if (document.querySelectorAll(".flip[data-seen]").length === C.reasons.length && !window._allFlipped) {
+        window._allFlipped = true; achieve("⭐", "Certified Main Character", "Officially confirmed by science.");
+        $("#cardsHint").textContent = "All 6 read! ✨"; $("#reasonsNext").style.display = "inline-flex";
+        $("#reasonsNext").scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+    }
+  };
+  $("#cards").appendChild(d);
+});
+C.photos.forEach(p => {
+  const d = document.createElement("div"); d.className = "polaroid";
+  d.innerHTML = `<img src="${p.src}" alt=""><span></span>`; d.querySelector("span").textContent = p.caption || "";
+  $("#photos").appendChild(d);
+});
+
+/* ---------- wish ---------- */
+$("#wishBtn").onclick = () => {
+  const t = $("#wishText").value.trim();
+  if (!t) { $("#wishText").focus(); $("#wishText").placeholder = "Write something first 🌸"; return; }
+  const l = document.createElement("div"); l.className = "lantern"; document.body.appendChild(l);
+  setTimeout(() => l.remove(), 5200);
+  $("#wishText").value = ""; $("#wishText").placeholder = "Another wish? Go ahead ✨"; $("#wishText").blur(); $("#wishBtn").disabled = true;
+  setTimeout(shootingStar, 1800); setTimeout(shootingStar, 2600);
+  snd("ach");
+  setTimeout(() => {
+    $("#wishDone").innerHTML = `<span class="hl">The stars got your wish ✨ Estimated delivery: very soon.</span>`;
+    $("#wishNext").style.display = "inline-flex"; $("#wishNext").scrollIntoView({ block: "center", behavior: "smooth" }); $("#wishBtn").disabled = false;
+    achieve("🏮", "Wish delivered", "Shipping: free. Tracking number: ✨✨✨");
+  }, 3200);
+};
+
+/* ---------- ending ---------- */
+let finTimer;
+function startEnding() {
+  clearTimeout(finTimer); $("#fin").classList.remove("show");
+  $("#credits").innerHTML = `
+    <h3>STARRING</h3><p>${C.name}</p>
+    <h3>AS</h3><p>The Main Character</p>
+    <h3>WRITTEN &amp; DIRECTED BY</h3><p>${C.from}</p><p style="font-size:15px;opacity:.7">(yes, that's his real name)</p>
+    <h3>CO-STARRING</h3><p>Mochi the cat 🐱</p>
+    <h3>STUNTS</h3><p>The "No" button</p>
+    <h3>CATERING</h3><p>One CSS cake</p><p style="font-size:15px;opacity:.7">(sorry, not edible)</p>
+    <h3>SOUNDTRACK</h3><p>Your laugh 🎵</p>
+    <h3>BUDGET</h3><p>$0 &amp; 100% love</p>
+    <h3>SPECIAL THANKS</h3><p>Everyone who loves you</p><p style="font-size:15px;opacity:.7">(that's a LOT of people)</p>
+    <h3 style="margin-top:60px">NO FOFOS WERE HARMED IN THE MAKING OF THIS EPISODE</h3>
+    <div class="big">Happy Birthday</div>
+    <p class="jp" style="margin-top:10px">お誕生日おめでとう</p>`;
+  const c = $("#credits"); c.style.animation = "none"; void c.offsetWidth; c.style.animation = "";
+  finTimer = setTimeout(() => { $("#fin").classList.add("show"); burst(250); snd("ssr"); achieve("🎞️", "Watched the credits", "True fan behavior."); }, 22000);
+}
+$("#party").onclick = () => { burst(200, innerWidth * .25); burst(200, innerWidth * .75); };
+$("#replay").onclick = () => location.reload();
+</script>
+
+<script>
+/* ===================== FUN STUFF ===================== */
+
+/* ---------- sound effects (made with code, no files) ---------- */
+let actx, muted = false;
+function noise(s, d, freq, v = .2, q = 1, filt = "bandpass", f2) {
+  const t = actx.currentTime, len = Math.ceil(actx.sampleRate * d);
+  const buf = actx.createBuffer(1, len, actx.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+  const src = actx.createBufferSource(); src.buffer = buf;
+  const f = actx.createBiquadFilter(); f.type = filt; f.frequency.setValueAtTime(freq, t + s); f.Q.value = q;
+  if (f2) f.frequency.exponentialRampToValueAtTime(f2, t + s + d);
+  const g = actx.createGain(); g.gain.setValueAtTime(.0001, t + s);
+  g.gain.exponentialRampToValueAtTime(v, t + s + Math.min(.05, d / 3)); g.gain.exponentialRampToValueAtTime(.001, t + s + d);
+  src.connect(f).connect(g).connect(actx.destination); src.start(t + s); src.stop(t + s + d + .02);
+}
+function snd(type, arg) {
+  if (muted) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const t = actx.currentTime;
+    const tone = (f, s, d, wave = "sine", v = .12, f2) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = wave; o.frequency.setValueAtTime(f, t + s);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d);
+      g.gain.setValueAtTime(v, t + s); g.gain.exponentialRampToValueAtTime(.001, t + s + d);
+      o.connect(g).connect(actx.destination); o.start(t + s); o.stop(t + s + d + .02);
+    };
+    if (type === "pop") { tone(500, 0, .08, "triangle"); tone(900, .04, .1, "triangle"); }
+    if (type === "puff") tone(300, 0, .25, "sawtooth", .05, 80);
+    if (type === "boing") tone(180, 0, .35, "sine", .2, 600);
+    if (type === "ach") { tone(880, 0, .12); tone(1320, .1, .3); }
+    if (type === "lvl") [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .09, .25, "square", .06));
+    if (type === "ssr") [784, 988, 1175, 1568, 1976].forEach((f, i) => tone(f, i * .08, .45, "triangle", .1));
+    if (type === "meow") tone(700, 0, .35, "sine", .12, 1100);
+    if (type === "drum") for (let i = 0; i < 10; i++) tone(120 + i * 15, i * .07, .06, "square", .05);
+    if (type === "tick") tone(300 + (arg || 0) * 9, 0, .04, "square", .04);
+    if (type === "wind") noise(0, 1, 500, .35, .6, "bandpass", 1400);
+    if (type === "whoosh") noise(0, .45, 300, .12, .8, "bandpass", 2500);
+    if (type === "type") tone(1800 + Math.random() * 400, 0, .015, "square", .015);
+    if (type === "paper") { noise(0, .25, 3000, .15, .5, "highpass"); noise(.2, .3, 2500, .12, .5, "highpass"); }
+    if (type === "sparkle") [2000, 2600, 3200].forEach((f, i) => tone(f + Math.random() * 300, i * .04, .08, "sine", .03));
+    if (type === "chomp") { noise(0, .08, 900, .4, 1.5); noise(.11, .08, 700, .4, 1.5); tone(160, 0, .1, "square", .05); }
+    if (type === "burp") { const o = actx.createOscillator(), g = actx.createGain(), lfo = actx.createOscillator(), lg = actx.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(95, t); o.frequency.linearRampToValueAtTime(70, t + .7);
+      lfo.frequency.value = 28; lg.gain.value = 20; lfo.connect(lg).connect(o.frequency);
+      const f = actx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 600;
+      g.gain.setValueAtTime(.001, t); g.gain.exponentialRampToValueAtTime(.35, t + .05); g.gain.exponentialRampToValueAtTime(.001, t + .75);
+      o.connect(f).connect(g).connect(actx.destination); o.start(t); lfo.start(t); o.stop(t + .8); lfo.stop(t + .8); }
+    if (type === "airhorn") [0, .25, .5].forEach(s => { tone(440, s, .2, "sawtooth", .07); tone(554, s, .2, "sawtooth", .06); tone(659, s, .2, "sawtooth", .05); });
+    if (type === "fail") [400, 350, 300, 220].forEach((f, i) => tone(f, i * .18, i === 3 ? .6 : .18, "triangle", .1));   // sad trombone-ish
+    if (type === "coin") { tone(988, 0, .08, "square", .05); tone(1319, .08, .3, "square", .05); }
+    if (type === "ha") for (let i = 0; i < 8; i++) {   // fake laugh "HA HA HA HA"
+      const s = i * .16, f0 = 330 - i * 12 + Math.random() * 30;
+      tone(f0, s, .12, "sawtooth", .07, f0 * .8); noise(s, .1, 1200, .1, 2);
+    }
+  } catch (e) {}
+}
+function buzz(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+
+/* ---------- laughing sound for the memes ---------- */
+let laughAudio, laughLoop;
+function playLaugh() {
+  buzz([80, 60, 80, 60, 200]); snd("fail");
+  if (muted) return;
+  const fake = () => { snd("ha"); laughLoop = setTimeout(() => snd("ha"), 1500); };
+  if (!C.laughSound) return setTimeout(fake, 700);
+  laughAudio = new Audio(C.laughSound);
+  laughAudio.onerror = () => setTimeout(fake, 400);
+  laughAudio.play().catch(() => setTimeout(fake, 400));
+}
+function stopLaugh() { clearTimeout(laughLoop); if (laughAudio) { laughAudio.pause(); laughAudio = null; } }
+
+/* ---------- sound on/off button ---------- */
+$("#sndBtn").onclick = () => { muted = !muted; $("#sndBtn").textContent = muted ? "🔇" : "🔊";
+  memeVideos.forEach(v => { if (v) v.muted = muted; }); if (muted) { stopLaugh(); music.pause(); } else if (C.music) music.play().catch(() => {}); };
+
+/* ---------- feed the main character (go eat!) ---------- */
+$("#questFrom").textContent = C.from;
+const FOODS = [
+  ["🍕", 18, "Pizza! The cheese approves 🧀"], ["🍔", 20, "Burger acquired. Gains incoming 💪"],
+  ["🍜", 16, "Ramen, like a true anime main character 🍜"], ["🍣", 12, "Sushi! Very anime of you 🍣"],
+  ["🍗", 15, "Chicken! Protein unlocked 🍗"], ["🍟", 10, "Fries are a vegetable. Technically 🥔"],
+  ["🍩", 10, "Donut worry, be happy 🍩"], ["🧁", 10, "Birthday cupcake. Mandatory 🧁"],
+  ["🍫", 8, "Chocolate = instant happiness 🍫"], ["🥗", 3, "A salad?? On your BIRTHDAY?? +3% 🙄"],
+];
+let hp = 3, fed = false;
+const faceFor = v => v < 25 ? "😩" : v < 50 ? "🥺" : v < 75 ? "🙂" : v < 100 ? "😋" : "🤤";
+FOODS.forEach(([e, val, line]) => {
+  const b = document.createElement("button"); b.className = "food"; b.textContent = e;
+  b.onclick = () => {
+    if (fed) return;
+    b.classList.add("eaten");
+    const r = b.getBoundingClientRect(), face = $("#feedFace").getBoundingClientRect();
+    const fly = document.createElement("div"); fly.className = "flying"; fly.textContent = e;
+    fly.style.left = r.left + 12 + "px"; fly.style.top = r.top + 10 + "px"; document.body.appendChild(fly);
+    snd("whoosh");
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      fly.style.left = face.left + face.width / 2 - 19 + "px"; fly.style.top = face.top + face.height / 2 - 19 + "px"; fly.style.transform = "scale(.4) rotate(360deg)";
+    }));
+    setTimeout(() => {
+      fly.remove(); snd("chomp"); buzz(30);
+      const f = $("#feedFace"); f.classList.remove("chomp"); void f.offsetWidth; f.classList.add("chomp");
+      hp = Math.min(100, hp + val);
+      $("#hpFill").style.width = hp + "%"; $("#hpPct").textContent = hp + "%";
+      f.textContent = faceFor(hp);
+      const p = document.createElement("div"); p.className = "plus"; p.textContent = `+${val}%`;
+      p.style.left = face.right - 20 + "px"; p.style.top = face.top + "px"; document.body.appendChild(p); setTimeout(() => p.remove(), 1000);
+      $("#feedMsg").textContent = line;
+      if (val === 3) snd("fail"); else snd("coin");
+      if (hp >= 100) fullyFed();
+    }, 560);
+  };
+  $("#foods").appendChild(b);
+});
+async function fullyFed() {
+  fed = true;
+  document.querySelectorAll(".food").forEach(f => f.classList.add("eaten"));   // she's full now
+  await wait(700);
+  $("#feedFace").textContent = "😳"; snd("burp"); buzz([100, 50, 300]);
+  $("#feedMsg").innerHTML = `*BUUUURP* 😳 …excuse you, birthday girl`;
+  await wait(1800);
+  $("#feedFace").textContent = "😌"; snd("lvl"); burst(150);
+  $("#feedMsg").innerHTML = `<span class="hl">⚡ FULLY CHARGED! ⚡</span> See? Food = power.`;
+  await wait(900);
+  $("#quest").style.display = "block"; snd("coin");
+  $("#quest").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+document.querySelectorAll(".questBtn").forEach(b => b.onclick = () => {
+  const loud = b.textContent.includes("louder");
+  achieve("🍽️", "Quest accepted: GO EAT", loud ? "Accepted LOUDLY. Giga Chad heard it." : "Giga Chad will be checking 👀");
+  if (loud) { snd("airhorn"); burst(200); $("#feed").classList.add("shake-screen"); setTimeout(() => $("#feed").classList.remove("shake-screen"), 500); }
+  document.querySelectorAll(".questBtn").forEach(x => x.disabled = true);
+  $("#feedNext").style.display = "inline-flex"; $("#feedNext").scrollIntoView({ block: "center", behavior: "smooth" });
+  say(loud ? "SHE SAID IT LOUD 📣 Now go eat nya!" : "Pinky promise? 🤙 I'm watching nya");
+});
+
+/* ---------- achievements ---------- */
+function achieve(icon, title, desc) {
+  const el = document.createElement("div"); el.className = "toast";
+  el.innerHTML = `<div class="ic">${icon}</div><div><small>🏆 ACHIEVEMENT UNLOCKED</small><b></b><div style="font-size:12px;color:var(--muted)"></div></div>`;
+  el.querySelector("b").textContent = title; el.querySelector("b + div").textContent = desc || "";
+  $("#toasts").appendChild(el); snd("ach");
+  setTimeout(() => el.remove(), 4300);
+}
+
+/* ---------- the "No" button that runs away ---------- */
+let noTries = 0;
+const noLines = ["No", "Are you sure?", "Wrong button 😤", "Nice try", "Nope, not allowed", "Just press YES 🙄", "I'll wait…", "Bro. 😐", "Fine. It's YES now."];
+let lastRun = 0;
+function runAway(e) {
+  e && e.preventDefault();
+  if (performance.now() - lastRun < 300) return;   // one tap = one jump
+  lastRun = performance.now();
+  const b = $("#noBtn"); noTries++; snd("boing");
+  b.textContent = noLines[Math.min(noTries, noLines.length - 1)];
+  if (noTries >= noLines.length - 1) {          // gives up and becomes a YES button
+    b.classList.remove("run"); b.style.left = b.style.top = "";
+    $("#startBtn").after(b);
+    b.classList.add("primary"); b.onclick = () => $("#startBtn").click();
+    b.onmouseenter = b.ontouchstart = null; return;
+  }
+  if (b.parentNode !== document.body) { const r = b.getBoundingClientRect(); document.body.appendChild(b); b.style.left = r.left + "px"; b.style.top = r.top + "px"; }
+  b.classList.add("run");
+  const w = b.offsetWidth, h = b.offsetHeight;
+  b.style.left = Math.random() * (innerWidth - w - 20) + 10 + "px";
+  b.style.top = Math.random() * (innerHeight - h - 20) + 10 + "px";
+  $("#startBtn").style.transform = `scale(${1 + noTries * .08})`;   // YES grows every time
+}
+$("#startBtn").addEventListener("click", () => setTimeout(() => $("#noBtn") && $("#noBtn").remove(), 0));
+$("#noBtn").onmouseenter = runAway;
+$("#noBtn").ontouchstart = runAway;
+$("#noBtn").onclick = runAway;
+
+/* ---------- level up popup ---------- */
+function showLevelUp() {
+  const age = C.age || 18;
+  $("#lvlOld").textContent = `Lv. ${age - 1}`; $("#lvlNew").textContent = `Lv. ${age}`;
+  const days = Math.round(age * 365.25);
+  const stats = [
+    ["Cuteness", "+999 ⬆"], ["Charm", "MAX 💯"], ["Anime knowledge", "+500 📺"],
+    ["Snack capacity", "+∞ 🍫"], ["Patience with " + C.from, "+50 (needed)"],
+    ["XP earned", `${days.toLocaleString()} days`], ["New skill unlocked", "Adulting (beta) 🧾"],
+  ];
+  $("#lvlStats").innerHTML = stats.map(([k, v], i) => `<div class="stat" style="animation-delay:${.3 + i * .18}s"><span>${k}</span><em>${v}</em></div>`).join("");
+  $("#lvlModal").classList.add("show"); snd("lvl"); burst(120);
+}
+$("#lvlOk").onclick = () => { $("#lvlModal").classList.remove("show"); achieve("🐉", "Dragon Breath", "Blew out every single candle."); };
+
+/* ---------- birthday gacha ---------- */
+$("#gachaFrom").textContent = C.from;
+let pulls = 3, bonusGiven = false, pool = [...C.gacha].sort(() => Math.random() - .5), pulling = false;
+const rarStars = { SSR: "★★★★★", SR: "★★★★", R: "★★★" };
+$("#pullBtn").onclick = () => {
+  if (pulling || pulls <= 0) return;
+  pulling = true; $("#pullBtn").disabled = true;
+  const card = $("#gcard");
+  card.classList.remove("flipped", "r-SSR", "r-SR", "r-R");
+  $("#gachaMsg").textContent = ""; snd("drum");
+  setTimeout(() => {
+    card.classList.add("shake");
+    // last pull is always SSR (pity system 😎)
+    let i = pool.findIndex(g => g.r === "SSR");
+    if (pulls > 1 || i < 0) i = 0;
+    const g = pool.splice(i, 1)[0] || C.gacha[0];
+    setTimeout(() => {
+      card.classList.remove("shake");
+      $("#gRar").textContent = g.r; $("#gStars").textContent = rarStars[g.r] || "★★★";
+      $("#gEm").textContent = g.e; $("#gT").textContent = g.t; $("#gD").textContent = g.d;
+      card.classList.add("r-" + g.r, "flipped");
+      const b = card.getBoundingClientRect();
+      if (g.r === "SSR") {
+        snd("ssr"); burst(220, b.left + b.width / 2, b.top + b.height / 2);
+        $("#gachaMsg").innerHTML = `<span style="color:#ffd34d">✨ SSR!!! LEGENDARY PULL!! ✨</span>`;
+        if (!window._ssr) { window._ssr = true; setTimeout(() => achieve("💎", "SSR pulled!", "Luck stat: off the charts."), 900); }
+      } else {
+        snd("pop"); burst(60, b.left + b.width / 2, b.top + b.height / 2);
+        $("#gachaMsg").textContent = g.r === "SR" ? "Ooh, Epic pull! 💜" : "Rare! Not bad 😏";
+      }
+      const s = document.createElement("span"); s.textContent = `${g.e} ${g.t}`; $("#inv").appendChild(s);
+      pulls--; $("#pulls").textContent = pulls;
+      pulling = false; $("#pullBtn").disabled = false;
+      if (pulls === 0) {
+        if (!bonusGiven) {
+          bonusGiven = true;
+          setTimeout(() => {
+            $("#gachaMsg").innerHTML = `Out of pulls… <b class="hl">jk, birthday bonus: +1 pull! 🎉</b>`;
+            pulls = 1; $("#pulls").textContent = 1; snd("lvl");
+          }, 2200);
+        } else {
+          $("#pullBtn").style.display = "none"; $("#gachaNext").style.display = "inline-flex"; setTimeout(() => $("#gachaNext").scrollIntoView({ block: "center", behavior: "smooth" }), 400);
+          setTimeout(() => { $("#gachaMsg").innerHTML = `All coupons collected! Go claim them from ${C.from} 😎`; }, 1800);
+        }
+      }
+    }, 700);
+  }, 700);
+};
+
+/* ---------- Mochi the mascot cat ---------- */
+const mochiLines = {
+  hero: ["Nya~ happy birthday " + C.name + "! 🎉", "I'm Mochi. I'll be your guide today 🐱", "18?! You were literally a baby yesterday nya"],
+  cake: ["Blow hard! I want cake 🍰", "Don't worry, I didn't lick the cake. Much. 👅", "Make a wish first! Rules are rules nya"],
+  feed: ["FEED HER! FEED HER! 🍕", "I'd share my fish but… no. 🐟", "Eat like nobody's watching. I'm watching. Eat anyway 👀", "Skip the salad. Trust me nya 🥗❌"],
+  letter: ["Ooh a letter… I already read it. It's cute 🙈", "Get your tissues ready 🥹"],
+  reasons: ["Tap ALL the cards. I'm watching 👀", "He wrote these himself. I helped nya"],
+  gacha: ["Gacha time!! Pray to RNG 🙏", "I hope you get the snacks coupon. Share with me?"],
+  wish: ["Wish for more cat treats. For me. Please.", "Shhh, the stars are listening ✨"],
+  ending: ["Don't leave yet! Stay for the credits 🎬", "Nya~ best episode ever"],
+  any: ["Stop poking me 😾", "Have you eaten today? Be honest 👀🍙", "You're lighter than me and I'm a CAT. Go eat 😾", "Meow.", "I'm not a regular cat, I'm a cool cat 😎", "Did you know? Cats sleep 16 hours a day. Goals.", "*purrs in birthday*", "Pet me again and I'll… purr. Fine."],
+};
+let bubbleT;
+function say(text) {
+  const b = $("#bubble"); b.textContent = text; b.classList.add("show");
+  clearTimeout(bubbleT); bubbleT = setTimeout(() => b.classList.remove("show"), 3800);
+}
+const pick = a => a[Math.floor(Math.random() * a.length)];
+let mochiPokes = 0;
+$("#mascot").onclick = () => {
+  mochiPokes++; snd("meow");
+  const m = $("#mascot"); m.classList.remove("wiggle"); void m.offsetWidth; m.classList.add("wiggle");
+  setTimeout(() => m.classList.remove("wiggle"), 650);
+  say(pick(Math.random() < .5 && mochiLines[current] ? mochiLines[current] : mochiLines.any));
+  if (mochiPokes === 7) achieve("🐾", "Cat whisperer", "Poked Mochi 7 times. Mochi is annoyed.");
+};
+function onScene(id) {
+  snd("whoosh");
+  if (mochiLines[id]) setTimeout(() => say(pick(mochiLines[id])), 1400);
+  $("#mascot").style.display = id === "ending" ? "none" : "";
+}
+
+/* ---------- easter egg: tap her name 5 times ---------- */
+let nameTaps = 0;
+$("#heroName").style.cursor = "pointer";
+$("#heroName").onclick = () => {
+  const n = $("#heroName"); n.style.opacity = 1; nameTaps++; snd("pop");
+  n.classList.remove("wiggle"); void n.offsetWidth; n.classList.add("wiggle");
+  if (nameTaps === 5) { achieve("👀", "Senpai noticed you", "Secret found! You tapped your own name 5 times."); burst(200); say("Ooh you found the secret! 🤫"); }
+};
+
+/* ---------- little sparkle burst wherever she taps ---------- */
+document.addEventListener("pointerdown", e => {
+  if (current === "intro" || e.target.closest("button, textarea, .flip, #mascot, #heroName, .envelope, .candle, #gcard, .modal")) return;
+  burst(14, e.clientX, e.clientY); snd("sparkle");
+});
+</script>
+</body>
+</html>
