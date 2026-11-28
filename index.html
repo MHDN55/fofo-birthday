@@ -64,7 +64,10 @@ const CONFIG = {
     { video: "assets/cat1.mp4", top: "That was a blow??", bottom: "The candles didn't even notice 😹" },
     { video: "assets/cat2.mp4", top: "Bro the candles are laughing at you", bottom: "Go eat something and try again 🍔" },
   ],
-  laughSound: "assets/laugh.mp3",   // optional laughing sound (a funny fake laugh plays if missing)
+  laughSound: "assets/laugh.mp3",
+
+  // her wish gets emailed to you: paste your free key from https://web3forms.com here
+  wishKey: "",   // optional laughing sound (a funny fake laugh plays if missing)
 
   // birthday gacha rewards — these are real coupons you have to honor 😅
   // r = rarity: "SSR" (legendary), "SR" (epic), "R" (rare)
@@ -271,7 +274,20 @@ p.sub{color:var(--muted);max-width:520px;line-height:1.6}
 .polaroid:nth-child(odd){transform:rotate(-4deg)}.polaroid:nth-child(even){transform:rotate(3deg)}
 
 /* --- wish --- */
-.wish-box{width:min(460px,100%);margin-top:26px}
+.wish-box{width:min(460px,100%);margin-top:14px}
+/* the "not watching" Giga Chad with googly eyes */
+.watcher{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;width:min(460px,100%)}
+.wface{position:relative;width:80px;height:80px;border-radius:50%;overflow:hidden;border:3px solid var(--pink-deep);flex-shrink:0;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:transform .25s}
+.wface img{width:100%;height:100%;object-fit:cover;display:block}
+.wface.lean{transform:rotate(-8deg) scale(1.06)}
+.eye{position:absolute;top:21%;width:27px;height:27px;border-radius:50%;background:#fff;border:2px solid #1a1a1a;box-shadow:0 2px 4px rgba(0,0,0,.4);transition:transform .08s}
+.eye.l{left:22%}.eye.r{left:50%}
+.eye b{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#111;transition:transform .15s ease-out}
+.eye b::after{content:"";position:absolute;top:2px;left:2px;width:4px;height:4px;border-radius:50%;background:#fff}
+.wface.blink .eye{transform:scaleY(.12)}
+.wbubble{position:relative;background:#fff;color:#2a1640;font-weight:800;font-size:14px;line-height:1.35;padding:10px 14px;border-radius:16px 16px 16px 4px;text-align:left;max-width:230px;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .2s}
+.wbubble.pop{animation:bubblePop .3s}
+@keyframes bubblePop{50%{transform:scale(1.08)}}
 .wish-box textarea{width:100%;min-height:110px;resize:none;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font:inherit;padding:16px;font-size:16px;outline:none;backdrop-filter:blur(6px)}
 .wish-box textarea:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(184,255,60,.2)}
 .lantern{position:fixed;z-index:20;width:46px;height:60px;left:50%;bottom:20%;margin-left:-23px;border-radius:40% 40% 30% 30%;
@@ -591,7 +607,11 @@ textarea{-webkit-user-select:text;user-select:text}
 <section class="scene" id="wish">
   <div class="kicker">Chapter 6</div>
   <h2 class="title">Send a wish to the stars</h2>
-  <p class="sub">Write your birthday wish. Only the stars will read it. 🌙</p>
+  <p class="sub">Write your birthday wish. The stars will read it… and so will Giga Chad 👀<br>(maybe he can make it come true 🎁)</p>
+  <div class="watcher">
+    <div class="wface" id="wFace"><img src="assets/gigachad.jpg" alt=""><i class="eye l"><b></b></i><i class="eye r"><b></b></i></div>
+    <div class="wbubble" id="wBubble">I'm NOT watching you write this 🙈</div>
+  </div>
   <div class="wish-box"><textarea id="wishText" maxlength="300" placeholder="I wish..."></textarea></div>
   <div class="row"><button class="btn primary" id="wishBtn">🏮 Release lantern</button></div>
   <p class="sub" id="wishDone" style="margin-top:18px;min-height:1.6em"></p>
@@ -959,6 +979,8 @@ C.photos.forEach(p => {
 $("#wishBtn").onclick = () => {
   const t = $("#wishText").value.trim();
   if (!t) { $("#wishText").focus(); $("#wishText").placeholder = "Write something first 🌸"; return; }
+  sendWish(t);
+  if (window.watcherSay) watcherSay("I saw NOTHING. (I saw everything.) 😇", true);
   const l = document.createElement("div"); l.className = "lantern"; document.body.appendChild(l);
   setTimeout(() => l.remove(), 5200);
   $("#wishText").value = ""; $("#wishText").placeholder = "Another wish? Go ahead ✨"; $("#wishText").blur(); $("#wishBtn").disabled = true;
@@ -970,6 +992,16 @@ $("#wishBtn").onclick = () => {
     achieve("🏮", "Wish delivered", "Shipping: free. Tracking number: ✨✨✨");
   }, 3200);
 };
+
+/* ---------- send the wish to Giga Chad's email (Web3Forms) ---------- */
+function sendWish(text) {
+  try { const saved = JSON.parse(localStorage.getItem("fofoWishes") || "[]"); saved.push({ text, at: new Date().toISOString() }); localStorage.setItem("fofoWishes", JSON.stringify(saved)); } catch (e) {}
+  if (!C.wishKey) return;
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ access_key: C.wishKey, subject: `🏮 ${C.name}'s birthday wish`, from_name: `${C.name}'s birthday site`, wish: text, sent_at: new Date().toLocaleString() }),
+  }).catch(() => {});
+}
 
 /* ---------- ending ---------- */
 let finTimer;
@@ -1275,6 +1307,62 @@ $("#heroName").onclick = () => {
   n.classList.remove("wiggle"); void n.offsetWidth; n.classList.add("wiggle");
   if (nameTaps === 5) { achieve("👀", "Senpai noticed you", "Secret found! You tapped your own name 5 times."); burst(200); say("Ooh you found the secret! 🤫"); }
 };
+
+/* ---------- "I'm NOT watching" Giga Chad: googly eyes follow her typing ---------- */
+(() => {
+  const ta = $("#wishText"), face = $("#wFace"), bubble = $("#wBubble");
+  const pupils = [...face.querySelectorAll(".eye b")];
+  const lines = [
+    "Not looking. Totally not looking. 👀",
+    "I see nothing. I'm a wall. 🧱",
+    "Hmm… interesting… I MEAN WHAT? I'm not here 😳",
+    "My eyes are closed. (They're not.) 🙈",
+    "La la la, can't read, never learned 🎶",
+    "Don't mind me, just admiring the stars ✨",
+    "Is that… no. Not reading. Promise 🤞",
+    "Wow great wish— I mean, what wish? 😶",
+  ];
+  let li = 0, keys = 0, lastLine = 0;
+  window.watcherSay = (text, force) => {
+    if (!force && performance.now() - lastLine < 1600) return;
+    lastLine = performance.now();
+    bubble.textContent = text; bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
+  };
+  function lookAt(x, y) {
+    pupils.forEach(p => {
+      const r = p.parentElement.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const a = Math.atan2(y - cy, x - cx), d = Math.min(7, Math.hypot(x - cx, y - cy) / 12);
+      p.style.transform = `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px)`;
+    });
+  }
+  // where is the caret on screen? (mirror div trick)
+  const mirror = document.createElement("div"); document.body.appendChild(mirror);
+  function caretPoint() {
+    const cs = getComputedStyle(ta), r = ta.getBoundingClientRect();
+    ["fontFamily", "fontSize", "fontWeight", "lineHeight", "letterSpacing", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderLeftWidth", "boxSizing"].forEach(k => mirror.style[k] = cs[k]);
+    Object.assign(mirror.style, { position: "fixed", visibility: "hidden", whiteSpace: "pre-wrap", wordWrap: "break-word", width: r.width + "px", left: "-9999px", top: "0" });
+    mirror.textContent = ta.value.slice(0, ta.selectionStart || ta.value.length);
+    const mark = document.createElement("span"); mark.textContent = "​"; mirror.appendChild(mark);
+    return { x: r.left + mark.offsetLeft, y: r.top + mark.offsetTop - ta.scrollTop + 10 };
+  }
+  const follow = () => { const p = caretPoint(); lookAt(p.x, p.y); };
+  ta.addEventListener("input", e => {
+    follow(); keys++;
+    face.classList.add("lean"); clearTimeout(face._t); face._t = setTimeout(() => face.classList.remove("lean"), 500);
+    if (e.inputType && e.inputType.startsWith("delete") && ta.value.length > 3) watcherSay("Deleting it?? Now I'm curious… I mean, I'm not looking 😳");
+    else if (ta.value.length > 120 && ta.value.length < 126) watcherSay("Wow, a LONG wish. Not that I'd know 👀", true);
+    else if (keys % 7 === 0) watcherSay(lines[li++ % lines.length]);
+  });
+  ["click", "keyup", "focus"].forEach(ev => ta.addEventListener(ev, follow));
+  ta.addEventListener("focus", () => watcherSay("I'm NOT watching you write this 🙈", true));
+  // when she isn't typing: eyes wander and blink
+  setInterval(() => {
+    if (current !== "wish" || document.activeElement === ta) return;
+    const r = face.getBoundingClientRect();
+    lookAt(r.left + (Math.random() - .5) * 300, r.top + (Math.random() - .3) * 200);
+  }, 1400);
+  setInterval(() => { if (current !== "wish") return; face.classList.add("blink"); setTimeout(() => face.classList.remove("blink"), 140); }, 3200);
+})();
 
 /* ---------- little sparkle burst wherever she taps ---------- */
 document.addEventListener("pointerdown", e => {
