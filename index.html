@@ -66,8 +66,9 @@ const CONFIG = {
   ],
   laughSound: "assets/laugh.mp3",
 
-  // her wish gets emailed to you: paste your free key from https://web3forms.com here
-  wishKey: "",   // optional laughing sound (a funny fake laugh plays if missing)
+  // her wish goes into your Google Sheet ("FoFo's wishes") through this Google Form
+  wishForm: "https://docs.google.com/forms/d/e/1FAIpQLSfnau7qUhOjvIYu1hhDaQWfw_KAh7suB5Ix6ELEDvec3jnqnA/formResponse",
+  wishField: "entry.711110618",   // optional laughing sound (a funny fake laugh plays if missing)
 
   // birthday gacha rewards — these are real coupons you have to honor 😅
   // r = rarity: "SSR" (legendary), "SR" (epic), "R" (rare)
@@ -993,14 +994,14 @@ $("#wishBtn").onclick = () => {
   }, 3200);
 };
 
-/* ---------- send the wish to Giga Chad's email (Web3Forms) ---------- */
+/* ---------- send the wish to Giga Chad's Google Sheet (via Google Form) ---------- */
 function sendWish(text) {
   try { const saved = JSON.parse(localStorage.getItem("fofoWishes") || "[]"); saved.push({ text, at: new Date().toISOString() }); localStorage.setItem("fofoWishes", JSON.stringify(saved)); } catch (e) {}
-  if (!C.wishKey) return;
-  fetch("https://api.web3forms.com/submit", {
-    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ access_key: C.wishKey, subject: `🏮 ${C.name}'s birthday wish`, from_name: `${C.name}'s birthday site`, wish: text, sent_at: new Date().toLocaleString() }),
-  }).catch(() => {});
+  if (!C.wishForm || !C.wishField) return;
+  const body = new URLSearchParams(); body.append(C.wishField, text);
+  // no-cors: Google Forms doesn't send CORS headers, but the response is still recorded
+  const send = () => fetch(C.wishForm, { method: "POST", mode: "no-cors", body });
+  send().catch(() => setTimeout(() => send().catch(() => {}), 3000));   // one retry on bad signal
 }
 
 /* ---------- ending ---------- */
