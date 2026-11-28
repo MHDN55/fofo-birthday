@@ -48,12 +48,12 @@ const CONFIG = {
 
   // reasons cards (tap to flip)
   reasons: [
-    { front: "Your smile", back: "100% critical hit rate. Every. Single. Time." },
-    { front: "Your laugh", back: "Better than any anime opening. Yes, even THAT one." },
-    { front: "Your vibe", back: "Main character energy. Side characters could never." },
-    { front: "Your brain", back: "Big brain. Galaxy brain. Certified genius 🧠" },
-    { front: "Your kindness", back: "Heals more HP than any healer class." },
-    { front: "Just you", back: "Limited edition. Only 1 exists in the universe." },
+    { front: "Your appetite", back: "Legendary. Mythical. Nobody has ever actually seen it 👻🍕" },
+    { front: "Your strength", back: "Can lift one (1) bubble tea. With BOTH hands 💪🧋" },
+    { front: "Your laugh", back: "Sounds like a happy dolphin. Contagious. Dangerous 🐬" },
+    { front: "Your brain", back: "Genius level. Still can't find the phone that's in her hand 📱" },
+    { front: "Sleep schedule", back: "Doesn't exist. Owls come to YOU for advice 🦉" },
+    { front: "Putting up with me", back: "Honestly deserves a medal. Maybe two 🏅🏅😭" },
   ],
 
   // 😹 candle memes: blow #1 and #2 "fail" and show these. Blow #3 always wins.
@@ -563,8 +563,8 @@ textarea{-webkit-user-select:text;user-select:text}
 <!-- 4. REASONS + MEMORIES -->
 <section class="scene" id="reasons">
   <div class="kicker">Chapter 4</div>
-  <h2 class="title">Why you're the main character</h2>
-  <p class="sub" id="cardsHint">Tap each card ✨ (all 6 to continue)</p>
+  <h2 class="title">Official FoFo Facts 🔬</h2>
+  <p class="sub" id="cardsHint">100% scientific. Peer-reviewed by Mochi 🐱<br>Tap all 6 to continue</p>
   <div class="cards" id="cards"></div>
   <div class="photos" id="photos"></div>
   <div class="row"><button class="btn primary" id="reasonsNext" data-go="gacha" style="display:none">Next ➜</button></div>
@@ -934,7 +934,7 @@ $("#envelope").onclick = async () => {
 /* ---------- reasons + photos ---------- */
 C.reasons.forEach((r, i) => {
   const d = document.createElement("div"); d.className = "flip";
-  d.innerHTML = `<div class="flip-in"><div class="face f"><span class="num">0${i + 1}</span><b>${r.front}</b><small>TAP</small></div><div class="face b">${r.back}</div></div>`;
+  d.innerHTML = `<div class="flip-in"><div class="face f"><span class="num">0${i + 1}</span><b>${r.front}</b><small>TAP 👆</small></div><div class="face b">${r.back}</div></div>`;
   d.onclick = () => {
     d.classList.toggle("on");
     if (d.classList.contains("on")) {
@@ -942,7 +942,7 @@ C.reasons.forEach((r, i) => {
       const b = d.getBoundingClientRect(); burst(30, b.left + b.width / 2, b.top + b.height / 2);
       if (document.querySelectorAll(".flip[data-seen]").length === C.reasons.length && !window._allFlipped) {
         window._allFlipped = true; achieve("⭐", "Certified Main Character", "Officially confirmed by science.");
-        $("#cardsHint").textContent = "All 6 read! ✨"; $("#reasonsNext").style.display = "inline-flex";
+        $("#cardsHint").textContent = "All facts verified ✅ Science is complete."; $("#reasonsNext").style.display = "inline-flex";
         $("#reasonsNext").scrollIntoView({ block: "center", behavior: "smooth" });
       }
     }
